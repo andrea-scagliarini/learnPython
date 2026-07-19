@@ -290,8 +290,8 @@ print(is_positive)  # Output: True
 # - ValueError: si verifica quando si tenta di convertire un valore che non è compatibile con il tipo
 #               di destinazione, ad esempio, convertire una stringa che non rappresenta un numero in un intero.
 
-age = 32
-print("Età: " + age)  # Output: TypeError: can only concatenate str (not "int") to str
+#age = 32
+#print("Età: " + age)  # Output: TypeError: can only concatenate str (not "int") to str
 
 # - TypeError: si verifica quando si tenta di eseguire un'operazione su tipi incompatibili, ad esempio,
 #               concatenare una stringa con un numero senza effettuare la conversione appropriata.
@@ -347,15 +347,200 @@ print(value)  # Output: None
 value = None
 print(type(value))  # Output: <class 'NoneType'>
 
+# in python non si utilizza l'operatore di uguaglianza (==) per confrontare se una variabile è None,
+# ma si utilizza l'operatore is, che verifica l'identità dell'oggetto:
+
+result = None
+if result is None:
+    print("La variabile result è None.")  # Output: La variabile result è None.
+else:
+    print("La variabile result ha un valore diverso da None.")
+    
+#allo stesso modo possiamo utilizzare la forma negativa, utilizzando l'operatore is not:
+
+result = None
+if result is not None:
+    print("La variabile result ha un valore diverso da None.")  
+else:
+    print("La variabile result è None.")  # Output: La variabile result è None.
+    
+
+# quando viene utilizzato in un contesto booleano, None viene valutato come False.
+
+print(bool(None))  # Output: False
 
 
+# In Python se una funzione non restituisce esplicitamente un valore tramite return, il valore restituito è 
+# automaticamente None:
+
+def my_function():
+    value = 5
+    
+result = my_function()
+print(result)  # Output: None
 
 
+# 12. DATI HASHABLE E NON HASHABLE - dire che un oggetto è hashable significa che puo eseere trasformato in un valore
+# numerico stabile, chiamato hash, che lo rappresenta in modo coerente nel tempo (viene utilizzato per gestire 
+# strutture come dizionari e set).
+# Python mette a disposiione la funzione hash(), che restituisce un numero intero
+# associato  a uno oggetto.
+value = "Mario Rossi"
+print(hash(value))  # Output: un numero intero che rappresenta l'hash della stringa "Mario Rossi"
+ 
+# un oggetto è hashable quando soddisfa due condizioni:
+# 1. Deve avere un valore immutabile: il contenuto dell'oggetto non deve cambiare nel tempo.
+# 2. Deve avere il suo hash costante
+
+text = "mario rossi"
+print(hash(text))  # Output: un numero intero che rappresenta l'hash della stringa "mario rossi"
+value = 3.14;
+print(hash(value))  # Output: un numero intero che rappresenta l'hash del numero 3.14
+data = (1, 2, 3),
+print(hash(data))  # Output: un numero intero che rappresenta l'hash della tupla (1, 2, 3)
+
+# le stringhe, i numeri interi e decimali, i booleani e le tuple sono hashable. possono essere 
+# utilizzati come chiavi nei dizionari o come elementi nei set:
+
+data = {
+    "nome": "Mario Rossi",
+    "età": 30,
+    "città": "Roma  "
+}
+print(data)
+
+# un oggetto non è hazshable quando non soddisfa una o entrambe le condizioni sopra menzionate. 
+# Gli oggetti mutabili, come le liste, i dizionari e gli insiemi, non sono hashable
+# perché il loro contenuto può cambiare nel tempo, rendendo l'hash instabile:
+
+#my_list = [1, 2, 3]
+#another_list = [1, 2, 3]
+#nested_list = [1, 2, [3, 4]]
+#my_dict = {"a": 1, "b": 2}
+#my_set = {1, 2, 3}
+#print(hash(my_list))  # Output: TypeError: unhashable type: 'list
+#print(hash(another_list))  # Output: TypeError: unhashable type: 'list'
+#print(hash(nested_list))  # Output: TypeError: unhashable type: 'list'
+#print(hash(my_dict))  # Output: TypeError: unhashable type: 'dict'
+#print(hash(my_set))  # Output: TypeError: unhashable type: 'set'
+
+# tutti questi esempi generano errore  perché le liste, i dizionari e i set
+# sono mutabili e quindi non hashable.
+#
+ #le Tuple sono hashable solo se contengono elementi hashable.
+ #Se una tupla contiene un elemento non hashable, come una lista o un dizionario, 
+ # allora l'intera tupla diventa non hashable:
+ 
+ 
+value = (1, 2, [3, 4])  # Tupla contenente una lista
+#print(hash(value))  # Output: TypeError: unhashable type: 'list'
+
+# 13. TUTTO E' UN OGGETTO - In Python, tutto è considerato un oggetto, inclusi numeri, stringhe, funzioni 
+# e persino classi. ogni volta che crei una variabile stai creando un riferimento a un oggetto
+# in memoria. Ogni oggetto Python è caratterizzato da 3 proprietà fondamentali:
+# a) Identità: ogni oggetto ha un'identità unica, che può essere ottenuta utilizzando la funzione id().
+# b) Tipo: ogni oggetto appartiene a una classe o tipo specifico, che può essere verificato utilizzando la funzione type().
+# c) Valore: ogni oggetto ha un valore associato, che rappresenta il contenuto effettivo dell'oggetto. 
+# Il valore può essere modificato per gli oggetti mutabili, mentre rimane costante per gli oggetti immutabili.
+
+n =10 
+print(id(n))  # Output: un numero intero che rappresenta l'identità dell'oggetto n
+print(type(n))  # Output: <class 'int'> (il tipo dell'oggetto n)
+
+#in questo caso il numero 10 no è solo un valore letterale ma un'istanza della classe int. e quindi
+# creare un numero utilizzando il costruttore:
+
+n = int(10)
+print(n)  # Output: 10
+
+# N:B: - In Python a differenza di altri linguaggi come Java, C++ o C#, è possibile notare 
+# l'assenza della parola chiane new nella costruzione degli oggetti. In Python, per istanziare un oggetto
+# basta infatti chiamare la classe come se fosse una funzione:
+# - n = int(10)  # Crea un oggetto di tipo int con valore 10
+# - myList = list()  # Crea un oggetto di tipo list vuoto
+# - myObject = MyClass()  # Crea un oggetto di tipo MyClass (definita dall'utente)
+# Dato che 10 è un oggetto e un istanza di una classe , possiede a tutti gli effetti dei metodi e degli attributi.
+
+n = 10
+print(n.bit_length())  # Output: 4 (numero di bit necessari per rappresentare il numero 10 in binario)  
+print(n.real)  # Output: 10 (parte reale del numero 10)
+
+# 14. VARIABILI COME ETICHETTE - In Python una variabile non contiene direttamente un valore, ma è un riferimento a un oggetto, 
+# seguendo la logica dei puntatori Quando scrivi qualcosa come x = 1000, python crea un oggetto di tipo int con valore 
+# 1000 e applica l'etichetta x a quell'oggetto. Se successivamente scrivi y = x, non stai copiando il valore 1000,
+# ma staisemplicemente attaccando una seconda etichetta (y) allo stesso identico oggetto in memoria.
+# Ora x e y si riferiscono allo stesso oggetto in  memoria. Se successivamente si modifica il riferimento di x in x = 20 punterà
+# a un nuovo oggetto, mentre b continuerà a riferirsi al valore precedente.
 
 
+# 15. MUTABILITA' E IMMUTABILITA' - gLI OGGETTIIMMUTABILI (int, float, str, tuple, bool) una volta creti non possono 
+# variare il loro valore, ovvero non possono essere modificati:
 
+text = "Ciao"
+new_text = text.upper()  # Crea una nuova stringa in maiuscolo
+print(text)  # Output: Ciao (la stringa originale rimane invariata)
 
+# Gli oggetti mutabili (list, dict, set) possono invece essere modificati dopo la loro creazione senza cambiare il loro indirizzo di memoria:
 
+values = [1, 2, 3]
+values.append(4)  # Aggiunge un elemento alla lista
+print(values)  # Output: [1, 2, 3, 4] (la lista originale è stata modificata)
+# questo contesto ha tre implicazioni profonde sulle prestazioni  e sulla gestione di memoria:
+# a) INTEGER INTERNING - Python ottimizza la gestione della memoria per gli interi piccoli (di solito tra -5 e 256)
+# utilizzando un meccanismo chiamato "interning". Ogni volta che usi ad esempio il numero 10 punti sempre 
+# allo stesso oggetto pre-esistente:
+
+x = 256
+y = 256
+print(x is y)  # Output: True (x e y puntano allo stesso oggetto in memoria) 
+
+a = 257
+b = 257
+print(a is b)  # Output: False (a e b puntano a oggetti distinti in memoria)
+
+# l'operatore is verifica se due variabili puntano allo stesso oggetto in memoria, 
+# mentre l'operatore == verifica se i valori sono uguali.
+
+# b) REFERENCE COUNTING NEL GARBAGE COLLECTOR - Python utilizza un sistema di conteggio dei riferimenti per gestire la memoria.
+# Ogni oggetto tiene traccia di quante variabili o riferimenti puntano ad esso. Quando il conteggio dei riferimenti di un oggetto
+# scende a zero, significa che non ci sono più variabili che lo utilizzano,
+# e quindi la memoria occupata da quell'oggetto può essere liberata automaticamente dal garbage collector.
+
+import sys
+
+a = [1, 2, 3] # Crea una lista
+print(sys.getrefcount(a))  # Output: 2 (il conteggio dei riferimenti include il riferimento temporaneo passato a getrefcount)
+
+b = a  # Aggiunge un nuovo riferimento all'oggetto
+print(sys.getrefcount(a))  # Output: 3 (a, b e il riferimento temporaneo passato a getrefcount)
+# ogni oggetto mantiene un conteggio di riferimenti attivi. Quando questo conteggio raggiunge zero, loggetto
+# viene automaticamente rimosso dalla memoria. Nel codice:
+# - la lista viene inizialnmente referenziata da a;
+# - successivamente viene referenziata anche da b;
+# - eliminando entrambe le variabili la lista non è più accessibile;
+# - il conteggio dei riferimenti scende a zero e il garbage collector libera la memoria occupata  dalla lista.
+# N.B.: - il saystem.getrefcount() restituisce un valore maggiore di quello atteso perché include anche il riferimento
+# temporaneo passato alla funzione stessa.
+# c) GARBAGE COLLECTION E RIFERIMENTI CIRCOLARI - Il meccanismo di reference counting è molto efficiente, mma presenta 
+# un limite non è in grado di gestire automaticamente i riferimenti circolari( si verifica quando due o più oggetti si referenziano a vicenda
+# mantenendo il conteggio dei riferimenti maggiore di zero anche se non sono più accessibili dal programma principale). 
+
+a = []
+b = []
+a.append(b)  # a contiene un riferimento a b
+b.append(a)  # b contiene un riferimento a a (creando un riferimento circolare)
+# anche eliminando le variabili de a e b, il conteggio dei riferimenti non scende a zero, quindi gli oggetti rimangono in memoria.
+
+# 16. FUNZIONI COME OGGETTI  - Dato che anche le funzioni sono oggetti, possono essere passate come argomenti ad
+# altre funzioni o memorizzate in liste, rendendo Python un linguaggio estremamente potente per la programmazione funzionale. Ad esempio, è possibile definire una funzione che accetta un'altra funzione come parametro e la invoca al suo interno:
+
+def greet(name):
+    return f"Ciao, {name}!"
+
+actions = [greet, str.upper, len]  # memorizziamo la funzione greet, il metodo upper delle stringhe e la funzione len in una lista
+
+print(actions[0]("Alice"))  # Output: Ciao, Alice!
+print(type(greet))  # Output: <class 'function'>
 
 
 
